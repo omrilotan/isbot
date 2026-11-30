@@ -151,8 +151,6 @@ Censys:
   - Mozilla/5.0 (compatible; CensysInspect/1.1; +https://about.censys.io/)
 CF-UC:
   - CF-UC User Agent v.1d.374049
-Chat-GPT:
-  - Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; ChatGPT-User/1.0; +https://openai.com/bot
 Chrome Headless:
   - Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/100.0.4896.88 Safari/537.36
   - Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/83.0.4103.61 Safari/537.36
@@ -582,9 +580,12 @@ OneTrust:
   - Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.6099.199 Safari/537.36; OneTrustBot;
 OpenAI:
   - ChatGPT-User/1.0
+  - codex-mcp-client/0.171.0-alpha.13.2
   - GPTBot/1.0 (+https://openai.com/gptbot)
   - Mozilla/5.0 (compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot)
   - Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36; compatible; OAI-SearchBot/1.3; +https://openai.com/searchbot
+  - Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; ChatGPT-User/1.0; +https://openai.com/bot
+  - openai-mcp/1.0.0 (Codex)
 OpenAI NPM package:
   - OpenAI/JS 4.77.0
 Openindex Spider:

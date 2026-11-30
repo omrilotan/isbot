@@ -1,5 +1,9 @@
 # Changelog
 
+## [5.2.5](https://github.com/omrilotan/isbot/compare/v5.2.4...v5.2.5)
+
+- Pattern update: Popular agentic assistants
+
 ## [5.2.4](https://github.com/omrilotan/isbot/compare/v5.2.3...v5.2.4)
 
 - Pattern update: Common agentic user browsers pattern
