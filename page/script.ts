@@ -12,7 +12,7 @@ import { isBot, findBotMatch, findBotPatterns, getPattern } from "../index.js";
 	const url = new URL(window.location.href);
 	const ua = url.searchParams.get("ua");
 
-	textarea.childNodes.forEach((child) => child.parentNode?.removeChild(child));
+	while (textarea.firstChild) textarea.removeChild(textarea.firstChild);
 	textarea.appendChild(document.createTextNode(ua || navigator.userAgent));
 	textarea.addEventListener("keyup", change);
 	textarea.addEventListener("paste", change);
@@ -102,8 +102,10 @@ import { isBot, findBotMatch, findBotPatterns, getPattern } from "../index.js";
 		const range = document.createRange();
 		range.selectNodeContents(code);
 		const selection = window.getSelection();
-		selection?.removeAllRanges();
-		selection?.addRange(range);
+		if (selection) {
+			selection.removeAllRanges();
+			selection.addRange(range);
+		}
 		copyToClipboard(code.textContent || "", "pattern copied to clipboard");
 	});
 
