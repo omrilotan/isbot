@@ -1,14 +1,11 @@
-name: Test and Publish Workflow
+name: Test
 
 permissions:
-  contents: write
+  contents: read
 
 on:
-  push:
-    branches:
-      - main
-      - '!gh-pages'
   pull_request:
+  workflow_call:
 
 jobs:
   build:
@@ -35,6 +32,8 @@ jobs:
 
   tests:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v6
@@ -78,65 +77,33 @@ jobs:
           name: build
       - run: npm t -- spec
 
-  publish:
-    needs:
-      - tests
-      - compatibility
+  release-preview:
+    needs: build
     runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-    outputs:
-      already_published: ${{ steps.check_tag.outputs.already_published }}
+    if: github.event_name == 'pull_request'
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v6
         with:
           node-version: lts/*
-      - run: node -v
-      - name: Check if remote tag already exists
-        id: check_tag
-        run: |
-          TAG="v$(jq -r '.version' package.json)"
-          if git ls-remote --exit-code --tags origin "refs/tags/${TAG}" >/dev/null; then
-            echo "Tag ${TAG} already exists on origin. Skipping publish and pages."
-            echo "already_published=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "already_published=false" >> "$GITHUB_OUTPUT"
-          fi
-      - name: Set git user
-        if: steps.check_tag.outputs.already_published == 'false'
-        run: |
-          git config --global user.name "$(git show -s --format=%an)"
-          git config --global user.email "$(git show -s --format=%ae)"
-      - run: npm i
-        if: steps.check_tag.outputs.already_published == 'false'
-      - name: Add publish token
-        if: steps.check_tag.outputs.already_published == 'false'
-        run: echo "//registry.npmjs.org/:_authToken=${{ secrets.NPM_TOKEN }}" > ~/.npmrc
-      - run: npm publish
-        if: steps.check_tag.outputs.already_published == 'false'
-      - name: Add git tag
-        if: steps.check_tag.outputs.already_published == 'false'
-        run: git tag -a "v$(cat package.json | jq '.version' -r)" -m "$(git show -s --format=%B | tr -d '\n')"
-      - run: git push origin --tags
-        if: steps.check_tag.outputs.already_published == 'false'
-
-  pages:
-    needs: publish
-    runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v6
-        with:
-          node-version: lts/*
-      - run: npm i
       - uses: actions/download-artifact@v8
         with:
           name: build
-      - run: npm run page
-      - name: Copy github workflows config
-        run: mkdir -p docs/.github/workflows && cp -r .github/workflows/* docs/.github/workflows/
-      - name: Post to gh-pages
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: bash ./scripts/gh-pages/procedure.sh
+      - name: Report what merging this pull request will release
+        run: |
+          VERSION="$(jq -r '.version' package.json)"
+          TAG="v${VERSION}"
+          {
+            echo "## Release preview"
+            if git ls-remote --exit-code --tags origin "refs/tags/${TAG}" >/dev/null; then
+              echo "Version ${VERSION} is already published. Merging this pull request publishes nothing."
+              echo "Bump the version in package.json to release."
+            else
+              echo "Merging this pull request publishes **isbot@${VERSION}** to npm and tags \`${TAG}\`."
+              echo
+              echo "### Package contents"
+              echo '```'
+              npm pack --dry-run --ignore-scripts 2>&1
+              echo '```'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
