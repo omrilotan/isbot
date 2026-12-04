@@ -37,9 +37,14 @@ const USER_AGENT_GOTCHAS = [
 	"Mozilla/5.0 (Linux; Android 10; CUBOT_X30) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/94.0.4606.85 Mobile Safari/537.36",
 	"PS4Application libhttp/1.000 (PS4) CoreMedia libhttp/6.72 (PlayStation 4)",
 ];
+const CLAUDE_USER_AGENT =
+	"Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Claude-User/1.0; +claude-user@anthropic.com)";
 
 describe("isBot", () => {
 	describe("features", () => {
+		test("isBot: Claude-User is recognised as a bot", () => {
+			expect(isBot(CLAUDE_USER_AGENT)).toBe(true);
+		});
 		test("pattern: pattern is a regex", () => {
 			expect(getPattern()).toBeInstanceOf(RegExp);
 		});

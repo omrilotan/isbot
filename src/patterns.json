@@ -38,6 +38,7 @@
   "^bot",
   "^clamav[ /]",
   "^claude-code/",
+  "^claude-user/",
   "^client/",
   "^cobweb/",
   "^codex",
