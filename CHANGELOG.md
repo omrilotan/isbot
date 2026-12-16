@@ -1,5 +1,9 @@
 # Changelog
 
+## [5.2.5](https://github.com/omrilotan/isbot/compare/v5.2.5...v5.2.6)
+
+- Pattern update: Exclude Google TV
+
 ## [5.2.5](https://github.com/omrilotan/isbot/compare/v5.2.4...v5.2.5)
 
 - Pattern update: Popular agentic assistants
