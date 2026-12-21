@@ -44,14 +44,28 @@ export const isBotNaive: typeof isBot = (userAgent) =>
 /**
  * Create a custom isBot function with a custom pattern.
  */
-export const createIsBot: (customPattern: RegExp) => typeof isBot =
-	(customPattern) => (userAgent) =>
-		isNonEmptyString(userAgent) && customPattern.test(userAgent);
+export const createIsBot: (customPattern: RegExp) => typeof isBot = (
+	customPattern,
+) => {
+	// A global or sticky pattern carries lastIndex between test() calls, so
+	// repeated checks of the same user agent would alternate true/false.
+	// Test a clone from the start every time, leaving the caller's pattern
+	// (and its flags, e.g. sticky anchoring) untouched.
+	const pattern = new RegExp(customPattern.source, customPattern.flags);
+	return (userAgent) => {
+		pattern.lastIndex = 0;
+		return isNonEmptyString(userAgent) && pattern.test(userAgent);
+	};
+};
 
 /**
  * Create a custom isBot function with a custom pattern.
  */
 export const createIsBotFromList = (list: string[]): typeof isBot => {
+	// An empty list would compile to /(?:)/i, which matches every string
+	if (list.length === 0) {
+		return () => false;
+	}
 	const pattern = new RegExp(list.join("|"), "i");
 	return (userAgent) => isNonEmptyString(userAgent) && pattern.test(userAgent);
 };
