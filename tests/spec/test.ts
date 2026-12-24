@@ -67,6 +67,11 @@ describe("isBot", () => {
 			const customIsBot = createIsBot(/bot/i);
 			expect(customIsBot(BOT_USER_AGENT_EXAMPLE)).toBe(true);
 		});
+		test("createIsBotFromList: empty list matches nothing", () => {
+		const customIsBot = createIsBotFromList([]);
+		expect(customIsBot(BOT_USER_AGENT_EXAMPLE)).toBe(false);
+		expect(customIsBot(BROWSER_USER_AGENT_EXAMPLE)).toBe(false);
+	});
 		test("createIsBotFromList: create custom isBot function with custom pattern", () => {
 			const ChromeLighthouseUserAgentStrings: string[] = [
 				"mozilla/5.0 (macintosh; intel mac os x 10_15_7) applewebkit/537.36 (khtml, like gecko) chrome/94.0.4590.2 safari/537.36 chrome-lighthouse",

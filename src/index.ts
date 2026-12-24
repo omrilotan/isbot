@@ -52,6 +52,10 @@ export const createIsBot: (customPattern: RegExp) => typeof isBot =
  * Create a custom isBot function with a custom pattern.
  */
 export const createIsBotFromList = (list: string[]): typeof isBot => {
+	// An empty list would compile to /(?:)/i, which matches every string
+	if (list.length === 0) {
+		return () => false;
+	}
 	const pattern = new RegExp(list.join("|"), "i");
 	return (userAgent) => isNonEmptyString(userAgent) && pattern.test(userAgent);
 };
