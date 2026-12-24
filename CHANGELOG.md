@@ -1,5 +1,9 @@
 # Changelog
 
+## [5.2.7](https://github.com/omrilotan/isbot/compare/v5.2.6...v5.2.7)
+
+- fix: createIsBotFromList([]) should match nothing
+
 ## [5.2.6](https://github.com/omrilotan/isbot/compare/v5.2.5...v5.2.6)
 
 - Pattern update: Exclude Google TV
