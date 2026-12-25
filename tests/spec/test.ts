@@ -131,13 +131,14 @@ describe("isBot", () => {
 
 	describe("regex fallback", () => {
 		beforeAll(async () => {
+			const OriginalRegExp = globalThis.RegExp;
 			jest
 				.spyOn(globalThis, "RegExp")
 				.mockImplementation((pattern, flags): RegExp => {
 					if ((pattern as string).includes?.("?<!")) {
 						throw new Error("Invalid regex");
 					}
-					return new RegExp(pattern, flags);
+					return new OriginalRegExp(pattern, flags);
 				});
 			const mdl = await import("../../index.js");
 			if (!mdl) {
