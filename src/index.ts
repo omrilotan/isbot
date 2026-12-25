@@ -71,14 +71,38 @@ export const findBotMatch = (
 ): string | null => userAgent?.match(getPattern())?.[0] ?? null;
 
 /**
+ * Individual patterns, compiled once. Patterns the current engine cannot
+ * compile (for example the lookbehind patterns on Safari < 16.4) are
+ * skipped, mirroring the naive fallback in getPattern: the find* helpers
+ * degrade to the remaining patterns instead of throwing a SyntaxError.
+ */
+let compiledPatterns: { pattern: string; regex: RegExp }[] | undefined;
+function getCompiledPatterns(): { pattern: string; regex: RegExp }[] {
+	if (compiledPatterns === undefined) {
+		const compiled: { pattern: string; regex: RegExp }[] = [];
+		list.forEach((pattern) => {
+			try {
+				compiled.push({ pattern, regex: new RegExp(pattern, "i") });
+			} catch (error) {
+				// Skip patterns this engine cannot compile.
+			}
+		});
+		compiledPatterns = compiled;
+	}
+	return compiledPatterns;
+}
+
+/**
  * Find all parts of the user agent that match a bot pattern.
  */
 export const findBotMatches = (
 	userAgent: Parameters<typeof isBot>[0],
 ): string[] =>
-	list
-		.map((part) => userAgent?.match(new RegExp(part, "i"))?.[0])
-		.filter(isNonEmptyString);
+	userAgent
+		? getCompiledPatterns()
+				.map(({ regex }) => userAgent.match(regex)?.[0])
+				.filter(isNonEmptyString)
+		: [];
 
 /**
  * Find the first bot pattern that match the given user agent.
@@ -87,7 +111,8 @@ export const findBotPattern = (
 	userAgent: Parameters<typeof isBot>[0],
 ): string | null =>
 	userAgent
-		? (list.find((pattern) => new RegExp(pattern, "i").test(userAgent)) ?? null)
+		? (getCompiledPatterns().find(({ regex }) => regex.test(userAgent))
+				?.pattern ?? null)
 		: null;
 
 /**
@@ -97,7 +122,9 @@ export const findBotPatterns = (
 	userAgent: Parameters<typeof isBot>[0],
 ): string[] =>
 	userAgent
-		? list.filter((pattern) => new RegExp(pattern, "i").test(userAgent))
+		? getCompiledPatterns()
+				.filter(({ regex }) => regex.test(userAgent))
+				.map(({ pattern }) => pattern)
 		: [];
 
 /////////////////////////////////////

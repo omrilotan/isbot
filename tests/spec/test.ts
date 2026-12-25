@@ -22,6 +22,7 @@ import { readFile } from "node:fs/promises";
 import { fullPattern } from "../../src/pattern";
 import { crawlers, browsers } from "../../fixtures";
 let isBotInstance: any;
+let fallbackModule: any;
 
 const BOT_USER_AGENT_EXAMPLE =
 	"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)";
@@ -143,6 +144,7 @@ describe("isBot", () => {
 				throw new Error("Module not found");
 			}
 			isBotInstance = mdl.isBot as ReturnType<typeof createIsBot>;
+			fallbackModule = mdl;
 		});
 		afterAll(() => {
 			jest.restoreAllMocks();
@@ -163,6 +165,28 @@ describe("isBot", () => {
 		});
 		test("fallback does not detect browser as bot", () => {
 			expect(isBotInstance(BROWSER_USER_AGENT_EXAMPLE)).toBe(false);
+		});
+		test("find helpers skip patterns the engine cannot compile", () => {
+			expect(fallbackModule.findBotMatches(BOT_USER_AGENT_EXAMPLE)).toContain(
+				".com",
+			);
+			expect(fallbackModule.findBotPattern(BOT_USER_AGENT_EXAMPLE)).toBe(
+				"\\.com\\b",
+			);
+			expect(
+				fallbackModule.findBotPatterns(BOT_USER_AGENT_EXAMPLE),
+			).toContain("\\.com\\b");
+			expect(
+				fallbackModule
+					.findBotPatterns(BOT_USER_AGENT_EXAMPLE)
+					.some((pattern: string) => pattern.includes("(?<!")),
+			).toBe(false);
+			expect(fallbackModule.findBotMatches(BROWSER_USER_AGENT_EXAMPLE)).toEqual(
+				[],
+			);
+			expect(fallbackModule.findBotPattern(BROWSER_USER_AGENT_EXAMPLE)).toBe(
+				null,
+			);
 		});
 	});
 
