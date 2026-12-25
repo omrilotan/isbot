@@ -55,7 +55,7 @@ export const createIsBotFromList = (list: string[]): typeof isBot => {
 	// An empty pattern would match every string, so drop empty entries:
 	// a list built by splitting a config value, e.g. "bot,crawl,".split(","),
 	// ends with one and would otherwise classify every visitor as a bot.
-	const patterns = list.filter((pattern) => pattern !== "");
+	const patterns = list.filter(Boolean);
 	if (patterns.length === 0) {
 		return () => false;
 	}
