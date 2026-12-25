@@ -1,5 +1,9 @@
 # Changelog
 
+## [5.2.8](https://github.com/omrilotan/isbot/compare/v5.2.7...v5.2.8)
+
+- fix: ignore falsy entries in createIsBotFromList
+
 ## [5.2.7](https://github.com/omrilotan/isbot/compare/v5.2.6...v5.2.7)
 
 - fix: createIsBotFromList([]) should match nothing
