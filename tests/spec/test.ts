@@ -73,9 +73,7 @@ describe("isBot", () => {
 			expect(customIsBot(BROWSER_USER_AGENT_EXAMPLE)).toBe(false);
 		});
 		test("createIsBotFromList: empty entries do not match everything", () => {
-			expect(createIsBotFromList([""])(BROWSER_USER_AGENT_EXAMPLE)).toBe(
-				false,
-			);
+			expect(createIsBotFromList([""])(BROWSER_USER_AGENT_EXAMPLE)).toBe(false);
 			const customIsBot = createIsBotFromList(["bot", ""]);
 			expect(customIsBot(BOT_USER_AGENT_EXAMPLE)).toBe(true);
 			expect(customIsBot(BROWSER_USER_AGENT_EXAMPLE)).toBe(false);
