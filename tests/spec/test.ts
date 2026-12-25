@@ -67,6 +67,15 @@ describe("isBot", () => {
 			const customIsBot = createIsBot(/bot/i);
 			expect(customIsBot(BOT_USER_AGENT_EXAMPLE)).toBe(true);
 		});
+		test("createIsBot: global or sticky pattern gives stable results", () => {
+			const globalIsBot = createIsBot(/bot/gi);
+			expect(globalIsBot(BOT_USER_AGENT_EXAMPLE)).toBe(true);
+			expect(globalIsBot(BOT_USER_AGENT_EXAMPLE)).toBe(true);
+			expect(globalIsBot(BROWSER_USER_AGENT_EXAMPLE)).toBe(false);
+			const stickyIsBot = createIsBot(/Mozilla/y);
+			expect(stickyIsBot(BOT_USER_AGENT_EXAMPLE)).toBe(true);
+			expect(stickyIsBot(BOT_USER_AGENT_EXAMPLE)).toBe(true);
+		});
 		test("createIsBotFromList: empty list matches nothing", () => {
 			const customIsBot = createIsBotFromList([]);
 			expect(customIsBot(BOT_USER_AGENT_EXAMPLE)).toBe(false);
