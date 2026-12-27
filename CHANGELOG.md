@@ -1,5 +1,11 @@
 # Changelog
 
+## [5.2.9](https://github.com/omrilotan/isbot/compare/v5.2.8...v5.2.9)
+
+- fix: skip uncompilable patterns in findBotMatches/findBotPattern(s)
+- Improve naive pattern coverage
+- Pattern update
+
 ## [5.2.8](https://github.com/omrilotan/isbot/compare/v5.2.7...v5.2.8)
 
 - fix: ignore falsy entries in createIsBotFromList

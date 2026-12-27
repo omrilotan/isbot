@@ -109,7 +109,7 @@ describe("isBot", () => {
 	});
 
 	describe("isBotNaive", () => {
-		test.each([75])(
+		test.each([90])(
 			"a large number of user agent strings can be detected (>%s%)",
 			(percent) => {
 				const ratio =
@@ -174,9 +174,9 @@ describe("isBot", () => {
 			expect(fallbackModule.findBotPattern(BOT_USER_AGENT_EXAMPLE)).toBe(
 				"\\.com\\b",
 			);
-			expect(
-				fallbackModule.findBotPatterns(BOT_USER_AGENT_EXAMPLE),
-			).toContain("\\.com\\b");
+			expect(fallbackModule.findBotPatterns(BOT_USER_AGENT_EXAMPLE)).toContain(
+				"\\.com\\b",
+			);
 			expect(
 				fallbackModule
 					.findBotPatterns(BOT_USER_AGENT_EXAMPLE)

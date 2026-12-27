@@ -4,7 +4,8 @@ import { fullPattern } from "./pattern.ts";
 /**
  * Naive bot pattern.
  */
-const naivePattern = /bot|crawl|http|lighthouse|scan|search|spider/i;
+const naivePattern =
+	/^[^a-z[]|-user|adbeat|agent|bot|crawl|get|http|lighthouse|partner|perl|php|preview|ptst|pyt|scan|script|search|spider|url|what/i;
 
 let pattern: RegExp;
 export function getPattern(): RegExp {
@@ -114,9 +115,7 @@ export const findBotPattern = (
 export const findBotPatterns = (
 	userAgent: Parameters<typeof isBot>[0],
 ): string[] =>
-	userAgent
-		? list.filter((pattern) => compile(pattern).test(userAgent))
-		: [];
+	userAgent ? list.filter((pattern) => compile(pattern).test(userAgent)) : [];
 
 /////////////////////////////////////
 // Aliases: Backward Compatibility //
