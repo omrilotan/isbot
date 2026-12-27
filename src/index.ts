@@ -71,14 +71,32 @@ export const findBotMatch = (
 ): string | null => userAgent?.match(getPattern())?.[0] ?? null;
 
 /**
+ * Compile a pattern, protecting against patterns the current engine
+ * cannot compile (for example the lookbehind patterns on Safari < 16.4):
+ * those compile to a pattern that never matches, mirroring the naive
+ * fallback in getPattern, so the find* helpers degrade to the remaining
+ * patterns instead of throwing a SyntaxError. Compiling on each call
+ * keeps the compiled patterns out of the heap between calls.
+ */
+const compile = (pattern: string): RegExp => {
+	try {
+		return new RegExp(pattern, "i");
+	} catch {
+		return /(?!)/;
+	}
+};
+
+/**
  * Find all parts of the user agent that match a bot pattern.
  */
 export const findBotMatches = (
 	userAgent: Parameters<typeof isBot>[0],
 ): string[] =>
-	list
-		.map((part) => userAgent?.match(new RegExp(part, "i"))?.[0])
-		.filter(isNonEmptyString);
+	userAgent
+		? list
+				.map((pattern) => userAgent.match(compile(pattern))?.[0])
+				.filter(isNonEmptyString)
+		: [];
 
 /**
  * Find the first bot pattern that match the given user agent.
@@ -87,7 +105,7 @@ export const findBotPattern = (
 	userAgent: Parameters<typeof isBot>[0],
 ): string | null =>
 	userAgent
-		? (list.find((pattern) => new RegExp(pattern, "i").test(userAgent)) ?? null)
+		? (list.find((pattern) => compile(pattern).test(userAgent)) ?? null)
 		: null;
 
 /**
@@ -97,7 +115,7 @@ export const findBotPatterns = (
 	userAgent: Parameters<typeof isBot>[0],
 ): string[] =>
 	userAgent
-		? list.filter((pattern) => new RegExp(pattern, "i").test(userAgent))
+		? list.filter((pattern) => compile(pattern).test(userAgent))
 		: [];
 
 /////////////////////////////////////
