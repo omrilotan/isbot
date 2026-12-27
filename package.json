@@ -1,6 +1,6 @@
 {
   "name": "isbot",
-  "version": "5.2.9",
+  "version": "5.2.10",
   "description": "🤖/👨‍🦰 Recognise bots/crawlers/spiders using the user agent string.",
   "keywords": [
     "bot",

@@ -1,5 +1,9 @@
 # Changelog
 
+## [5.2.10](https://github.com/omrilotan/isbot/compare/v5.2.9...v5.2.10)
+
+- Bump version to re-render README on npmjs.com
+
 ## [5.2.9](https://github.com/omrilotan/isbot/compare/v5.2.8...v5.2.9)
 
 - fix: skip uncompilable patterns in findBotMatches/findBotPattern(s)
