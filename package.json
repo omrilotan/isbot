@@ -68,7 +68,7 @@
     "stdline": "^2.1.0",
     "ts-jest": "^29.4.0",
     "tsup": "^8.5.1",
-    "typescript": "^6.0.2",
+    "typescript": "^7.1.2",
     "user-agents": "^2.1.4",
     "yaml": "^2.8.0"
   }
