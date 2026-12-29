@@ -267,6 +267,8 @@ eZ Publish Link Validator:
   - eZ Publish Link Validator
 Ezooms:
   - Mozilla/5.0 (compatible; Ezooms/1.0; help@moz.com)
+Fastmail:
+  - Mozilla/5.0 FastmailUA/1.0
 Feeder.co:
   - Mozilla/5.0 (feeder.co; Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/106.0.0.0 Safari/537.36
 Findxbot:

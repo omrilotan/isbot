@@ -1,5 +1,9 @@
 # Changelog
 
+## [5.2.11](https://github.com/omrilotan/isbot/compare/v5.2.10...v5.2.11)
+
+- Pattern update
+
 ## [5.2.10](https://github.com/omrilotan/isbot/compare/v5.2.9...v5.2.10)
 
 - Bump version to re-render README on npmjs.com
