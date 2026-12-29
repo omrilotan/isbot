@@ -55,7 +55,7 @@ jobs:
         run: |
           git config --global user.name "$(git show -s --format=%an)"
           git config --global user.email "$(git show -s --format=%ae)"
-      - run: npm i --ignore-scripts
+      - run: npm ci --ignore-scripts
         if: steps.check_tag.outputs.already_published == 'false'
       - run: npm publish
         if: steps.check_tag.outputs.already_published == 'false'
@@ -75,7 +75,7 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: lts/*
-      - run: npm i
+      - run: npm ci
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: build

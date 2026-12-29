@@ -55,9 +55,9 @@
     "test": "./scripts/test/procedure.sh",
     "prepublishOnly": "./scripts/prepublish/procedure.sh",
     "prestart": "npm ls parcel-bundler --depth=0 >/dev/null 2>&1 || npm i parcel-bundler --no-save",
-    "start": "npx --no-install parcel-bundler page/index.pug --out-dir docs",
+    "start": "DISABLE_V8_COMPILE_CACHE=1 npx --no-install parcel-bundler page/index.pug --out-dir docs",
     "prepage": "npm ls parcel-bundler --depth=0 >/dev/null 2>&1 || npm i parcel-bundler --no-save",
-    "page": "npx --no-install parcel-bundler build page/index.pug --out-dir docs --public-url ./",
+    "page": "DISABLE_V8_COMPILE_CACHE=1 npx --no-install parcel-bundler build page/index.pug --out-dir docs --public-url ./",
     "maintenance": "npm update && npm run prepare -- --force && npm run format && npm t"
   },
   "devDependencies": {
