@@ -6,7 +6,7 @@
 
 **Identify bots, crawlers, and spiders using the user agent string.**
 
-[![npm version](https://img.shields.io/npm/v/isbot?style=flat-square)](https://www.npmjs.com/package/isbot) [![build](https://img.shields.io/github/actions/workflow/status/omrilotan/isbot/publish.yml?branch=main&style=flat-square)](https://github.com/omrilotan/isbot/actions/workflows/publish.yml) [![last commit](https://img.shields.io/github/last-commit/omrilotan/isbot?style=flat-square)](https://github.com/omrilotan/isbot/graphs/commit-activity) [![npm downloads](https://img.shields.io/npm/dw/isbot?style=flat-square)](https://www.npmjs.com/package/isbot) [![jsDelivr hits](https://img.shields.io/jsdelivr/npm/hw/isbot?style=flat-square)](https://www.jsdelivr.com/package/npm/isbot)
+[![npm version](https://img.shields.io/npm/v/isbot?style=flat-square)](https://www.npmjs.com/package/isbot) [![build](https://img.shields.io/github/actions/workflow/status/omrilotan/isbot/publish.yml?branch=main&style=flat-square)](https://github.com/omrilotan/isbot/actions/workflows/publish.yml) [![last commit](https://img.shields.io/github/last-commit/omrilotan/isbot?style=flat-square)](https://github.com/omrilotan/isbot/graphs/commit-activity) [![npm downloads](https://img.shields.io/npm/dw/isbot?style=flat-square)](https://www.npmjs.com/package/isbot) [![jsDelivr hits](https://img.shields.io/jsdelivr/npm/hw/isbot?style=flat-square)](https://www.jsdelivr.com/package/npm/isbot) [![Socket Badge](https://badge.socket.dev/npm/package/isbot?badgeStyle=flat-square)](https://socket.dev/npm/package/isbot)
 
 [Try it online](https://isbot.js.org) · [Changelog](./CHANGELOG.md) · [Report a missing bot](https://github.com/omrilotan/isbot/issues/new/choose)
 
